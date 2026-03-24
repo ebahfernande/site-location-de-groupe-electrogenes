@@ -208,3 +208,57 @@ footer {
     text-align: center;
     border-top: 3px solid burlywood;
 }
+
+@media screen and (max-width: 768px) {
+    
+    /* 1. Ajustement du Header */
+    header {
+        height: auto; /* On laisse le contenu définir la hauteur sur mobile */
+        min-height: 30rem;
+        padding-bottom: 2rem;
+    }
+
+    /* 2. Menu de navigation en colonne */
+    nav {
+        height: auto;
+        flex-direction: column; /* Logo au dessus, menu en dessous */
+        padding: 1rem;
+    }
+
+    nav img {
+        margin-left: 0; /* On retire ton décalage de 8% */
+        margin-bottom: 1rem;
+    }
+
+    nav ul {
+        margin-left: 0; /* On retire ton décalage de 13% */
+        margin-right: 0;
+        margin-top: 0;
+        flex-direction: column; /* Les liens s'empilent */
+        gap: 1rem;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* 3. Ajustement des textes Hero */
+    .hero-content {
+        margin-top: 3rem;
+        padding: 0 10px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.2rem; /* Plus petit pour ne pas sortir de l'écran */
+    }
+
+    /* 4. Formulaire sur une seule colonne */
+    .form-group {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    /* 5. Grilles de services et produits */
+    .grid-services, .grid-products {
+        grid-template-columns: 1fr; /* Une seule colonne sur mobile */
+        padding: 0 10px;
+    }
+}
