@@ -262,3 +262,134 @@ footer {
         padding: 0 10px;
     }
 }
+
+@media screen and (max-width: 1024px) {
+    
+    header {
+        height: auto; /* On s'adapte au contenu sur mobile */
+        min-height: 40rem;
+    }
+
+    nav {
+        justify-content: space-between;
+        padding: 0 5%;
+        position: relative;
+    }
+
+    /* On affiche les tirets */
+    .menu-toggle {
+        display: block;
+        cursor: pointer;
+        margin-right: 5%;
+    }
+
+    .bar {
+        display: block;
+        width: 30px;
+        height: 3px;
+        margin: 6px 0;
+        background-color: burlywood;
+    }
+
+    /* On transforme ta liste en menu vertical caché */
+    nav ul {
+        display: none; /* CACHÉ par défaut */
+        flex-direction: column;
+        position: absolute;
+        top: 9rem; 
+        left: 0;
+        width: 100%;
+        background-color: black;
+        margin-left: 0 !important; /* On annule tes 13% du PC */
+        padding: 2rem 0;
+        z-index: 1000;
+    }
+
+    /* Quand on clique sur les tirets, on ajoute cette classe via JS */
+    nav ul.active {
+        display: flex;
+    }
+
+    nav ul li {
+        margin: 1rem 0;
+        width: 100%;
+    }
+}
+
+/* --- CACHE LES TIRETS SUR ORDINATEUR --- */
+@media screen and (min-width: 1025px) {
+    .menu-toggle {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    
+    /* On force la navigation à être une ligne horizontale */
+    nav {
+        display: flex !important;
+        flex-direction: row !important; /* Ligne de gauche à droite */
+        justify-content: space-between !important; /* Logo à gauche <---> Tirets à droite */
+        align-items: center !important; /* Centré verticalement sur les 9rem de hauteur */
+        padding: 0 5% !important; /* Petit espace aux bords de l'écran */
+        width: 100% !important;
+        margin-left: 0 !important;
+    }
+
+    /* On remet le logo à sa place (bord gauche) */
+    .logo img {
+        margin-left: 0 !important; 
+        height: 6rem;
+        width: 6rem;
+    }
+
+    /* On affiche et on aligne les tirets à droite */
+    .menu-toggle {
+        display: block !important;
+        cursor: pointer;
+        z-index: 1001; /* Pour rester au-dessus de tout */
+    }
+
+    .bar {
+        display: block;
+        width: 30px;
+        height: 3px;
+        margin: 6px 0;
+        background-color: burlywood;
+    }
+
+    /* On transforme la liste en menu déroulant */
+    .nav-list {
+        display: none; /* Masqué par défaut */
+        flex-direction: column;
+        position: absolute;
+        top: 9rem; /* Juste en dessous de la barre noire */
+        left: 0;
+        width: 100%;
+        background-color: black;
+        margin: 0 !important; /* Annule les 13% du PC */
+        padding: 2rem 0;
+        z-index: 1000;
+        border-top: 1px solid #333;
+    }
+
+    /* Classe activée par le clic JS */
+    .nav-list.active {
+        display: flex;
+    }
+
+    .nav-list li {
+        margin: 1.2rem 0;
+        width: 100%;
+        text-align: center;
+        list-style: none;
+        color: burlywood;
+    }
+}
+
+/* On cache les tirets sur ordinateur */
+@media screen and (min-width: 1025px) {
+    .menu-toggle {
+        display: none;
+    }
+}
